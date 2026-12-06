@@ -2,6 +2,7 @@
 
 ## 2.2.19+56
 
+- Updated the direct `archive` dependency to 4.x so it is compatible with the `image` dependency required by `flutter_native_splash`; verified the project's used ZIP APIs remain available.
 - Fixed Android release compilation by setting `compileSdk` to API 36, required by the current Android lifecycle plugin.
 - Updated `flutter_native_splash` to 2.4.8, which includes the Swift Package Manager compatibility fixes needed by recent Flutter iOS/macOS builds.
 - Corrected the macOS CI command: `flutter build macos` does not accept the iOS-only `--no-codesign` option.
