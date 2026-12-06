@@ -9,7 +9,7 @@
   <img alt="Version" src="https://img.shields.io/badge/version-2.2.19%2B59-30343b">
   <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter&logoColor=white">
   <img alt="Languages" src="https://img.shields.io/badge/languages-13-5b6b8a">
-  <img alt="Platforms" src="https://img.shields.io/badge/platforms-Android%20%7C%20Windows%20%7C%20Linux-444444">
+  <img alt="Platforms" src="https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Linux%20%7C%20macOS%20%7C%20Windows-444444">
 </p>
 
 NoteBW is an offline-first note-taking and investigation workspace. Create regular notes and structured investigation records, attach files, organize information, and connect related entries. Your main data stays on your device; everyday use does not require an account, a cloud service, or a paid API.
@@ -22,8 +22,8 @@ NoteBW is an offline-first note-taking and investigation workspace. Create regul
 
 ## Features
 
-- **Notes and workspaces:** folders, labels, colors, pinned entries, search, archive, and trash with restore.
-- **Investigation records:** structured templates for cases, evidence/materials, people, assets, and events.
+- **Notes and workspaces:** folders, labels, colors, pinned entries, search, archive, and trash with restore. Individual note content has no application-imposed character limit.
+- **Investigation records:** structured templates for cases, evidence/materials, people, assets, and events. Each investigation can contain any number of linked records; NoteBW does not impose a fixed per-investigation record-count limit. Practical capacity depends on available device storage and performance.
 - **Rich-text editor:** headings, bold/italic/underline/strike, quotes, code, numbered and bulleted lists, checklists, undo, and redo.
 - **Linked knowledge:** internal links using `[[note title]]`, backlinks, and a graph of records with named relationships.
 - **Attachments and documents:** images and files, Markdown/text editing, CSV/TSV tables, and Office document preview.
@@ -72,7 +72,7 @@ flutter build apk --release
 Build macOS on macOS (the CI artifact is unsigned and not notarized):
 
 ```bash
-flutter build macos --release --no-codesign
+flutter build macos --release
 ```
 
 Build iOS on macOS (the CI artifact is an unsigned app bundle, not a ready-to-install IPA):
@@ -100,4 +100,4 @@ Use the repository's [Issues](https://github.com/romablack1/notebw/issues) page 
 
 ## License
 
-No open-source license has been selected yet. Public visibility of this repository does not grant permission to reuse, modify, or redistribute the source code.
+NoteBW is released under the [MIT License](LICENSE). The license applies to NoteBW's original source code and project files. Third-party dependencies and their bundled components remain subject to their respective licenses.
