@@ -1,5 +1,0 @@
-NoteBW 2.2.13+43
-
-- Desktop search field aligned to the right edge of the 248 px sidebar.
-- Sidebar width is now a shared layout constant, so the app bar and body cannot drift apart.
-- No navigation, search, data, or editor behavior changed.
