@@ -61,4 +61,4 @@ flutter analyze
 
 ## GitHub Actions
 
-Workflow .github/workflows/build-release.yml собирает Linux, Windows и Android при push в main, pull request и ручном запуске. Результаты обычных сборок доступны во вкладке **Actions → Artifacts**. При push тега вида v2.2.19+52 workflow создаёт GitHub Release и прикладывает три пакета.
+Workflow .github/workflows/build-release.yml собирает Linux, Windows и Android при push в main, pull request и ручном запуске. Результаты обычных сборок доступны во вкладке **Actions → Artifacts**. При push тега вида v2.2.19+53 workflow создаёт GitHub Release и прикладывает три пакета.
