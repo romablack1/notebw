@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.19+59
+
+- Fixed the rich-text editor inheriting Flutter's red text and yellow double-underline fallback style when Quill default styles were resolved from the State context above the route's Material/Scaffold.
+- Resolve Quill defaults from a Builder context beneath a transparent Material ancestor.
+- Explicitly set the normal paragraph and placeholder styles to the active theme's readable foreground colors with no decoration. Real user-applied underline formatting remains available in the editor toolbar.
+- The fix is in the shared Flutter editor and therefore applies across Android, iOS, Linux, Windows, and macOS rather than being Android-only.
+
 ## 2.2.19+58
 
 - Removed the invalid root Gradle `afterEvaluate` compileSdk override that failed when Flutter had already evaluated a subproject.
