@@ -6,6 +6,8 @@
 - Resolve Quill defaults from a Builder context beneath a transparent Material ancestor.
 - Explicitly set the normal paragraph and placeholder styles to the active theme's readable foreground colors with no decoration. Real user-applied underline formatting remains available in the editor toolbar.
 - The fix is in the shared Flutter editor and therefore applies across Android, iOS, Linux, Windows, and macOS rather than being Android-only.
+- Added the MIT License and documented five release targets in the README.
+- Clarified that investigations have no fixed application-level record-count limit and individual note content has no application-imposed character limit.
 
 ## 2.2.19+58
 
