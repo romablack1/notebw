@@ -1223,14 +1223,26 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
     );
   }
 
-  Widget _editorBody() => Material(
-    type: MaterialType.transparency,
-    child: Builder(
-      builder: (editorContext) {
-        final theme = Theme.of(editorContext);
-        // Get Quill defaults below a Material ancestor. The State context is
-        // above the Scaffold and can inherit Flutter's red/yellow error style.
-        final defaults = DefaultStyles.getInstance(editorContext);
+  Widget _editorBody() {
+    final theme = Theme.of(context);
+    final safeBaseTextStyle = (theme.textTheme.bodyMedium ??
+            const TextStyle(fontSize: 14))
+        .copyWith(
+          color: theme.colorScheme.onSurface,
+          fontWeight: FontWeight.w400,
+          decoration: TextDecoration.none,
+        );
+
+    return Material(
+      type: MaterialType.transparency,
+      child: DefaultTextStyle(
+        // Do not let Quill inherit WidgetsApp's diagnostic red/yellow style
+        // from the State context above the route's Scaffold.
+        style: safeBaseTextStyle,
+        child: Builder(
+          builder: (editorContext) {
+            final theme = Theme.of(editorContext);
+            final defaults = DefaultStyles.getInstance(editorContext);
     final baseParagraph = defaults.paragraph;
     final normalParagraphStyle =
         (baseParagraph?.style ??
@@ -1402,10 +1414,12 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
       ),
     );
 
-        return edit;
-      },
-    ),
-  );
+            return edit;
+          },
+        ),
+      ),
+    );
+  }
 
   Widget _tableOfContents() {
     final markdown = DeltaToMarkdown().convert(_quill.document.toDelta());
