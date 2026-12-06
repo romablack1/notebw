@@ -2,9 +2,9 @@
 
 ## 2.2.19+56
 
-- Updated the direct `archive` dependency to 4.x so it is compatible with the `image` dependency required by `flutter_native_splash`; verified the project's used ZIP APIs remain available.
+- Removed the code-generation-only `flutter_native_splash` plugin from the app dependency graph. Its generated Android and iOS splash resources are already checked into the repository; excluding the generator avoids its Xcode Swift Package Manager integration during app builds.
+- Kept `archive` on 3.x because `excel 4.0.6` depends on `archive ^3.6.1`; existing ZIP import/export and Office generation remain on the supported dependency line.
 - Fixed Android release compilation by setting `compileSdk` to API 36, required by the current Android lifecycle plugin.
-- Updated `flutter_native_splash` to 2.4.8, which includes the Swift Package Manager compatibility fixes needed by recent Flutter iOS/macOS builds.
 - Corrected the macOS CI command: `flutter build macos` does not accept the iOS-only `--no-codesign` option.
 - Updated GitHub Actions dependencies to Node.js 24-compatible releases and added installation of Android SDK Platform 36.
 - Release workflow includes Linux, Windows, Android, macOS, and unsigned iOS build jobs.
