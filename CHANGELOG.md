@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.2.19+55
+## 2.2.19+56
 
 - Fixed Android release compilation by setting `compileSdk` to API 36, required by the current Android lifecycle plugin.
 - Updated `flutter_native_splash` to 2.4.8, which includes the Swift Package Manager compatibility fixes needed by recent Flutter iOS/macOS builds.
