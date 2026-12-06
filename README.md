@@ -6,7 +6,7 @@
 </div>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-2.2.19%2B54-30343b">
+  <img alt="Version" src="https://img.shields.io/badge/version-2.2.19%2B55-30343b">
   <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter&logoColor=white">
   <img alt="Languages" src="https://img.shields.io/badge/languages-13-5b6b8a">
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-Android%20%7C%20Windows%20%7C%20Linux-444444">
@@ -44,7 +44,8 @@ The interface, built-in templates, editor controls, dialogs, file operations, an
 | Linux x86_64 | TAR.GZ containing the release bundle | GitHub Actions |
 | Windows x86_64 | ZIP containing the release bundle | GitHub Actions |
 | Android | APK | GitHub Actions |
-| macOS / iOS | Project scaffolding is present | Not included in the current release workflow |
+| macOS | Unsigned `.app` bundle in ZIP | GitHub Actions |
+| iOS | Unsigned `Runner.app` bundle in ZIP; requires Apple signing before installation | GitHub Actions |
 
 Open **Releases** to download published packages. CI build artifacts are also available from the Actions workflow runs.
 
@@ -66,6 +67,18 @@ For Android:
 
 ```bash
 flutter build apk --release
+```
+
+Build macOS on macOS (the CI artifact is unsigned and not notarized):
+
+```bash
+flutter build macos --release --no-codesign
+```
+
+Build iOS on macOS (the CI artifact is an unsigned app bundle, not a ready-to-install IPA):
+
+```bash
+flutter build ios --release --no-codesign
 ```
 
 Build Windows on a Windows machine with Visual Studio 2022 and the C++ desktop workload:
