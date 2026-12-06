@@ -101,6 +101,6 @@ A successful tag build publishes a GitHub Release with all five platform package
 For the current project version, create and push a tag such as:
 
 ```bash
-git tag -a "v2.2.19+55" -m "NoteBW 2.2.19+54"
+git tag -a "v2.2.19+56" -m "NoteBW 2.2.19+54"
 git push origin "v2.2.19+54"
 ```
