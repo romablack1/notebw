@@ -1,105 +1,92 @@
 <div align="center">
   <img src="docs/images/notebw-logo.webp" alt="NoteBW logo" width="180">
   <h1>NoteBW</h1>
-  <p><strong>Локальные заметки и рабочее пространство расследований</strong></p>
-  <p>Заметки, файлы, доказательства и связи между материалами — в одной настольной и мобильной программе.</p>
+  <p><strong>A local workspace for notes and investigation records.</strong></p>
+  <p>Keep notes, files, evidence records, and links between related materials in one desktop and mobile app.</p>
 </div>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-2.2.19%2B53-30343b">
+  <img alt="Version" src="https://img.shields.io/badge/version-2.2.19%2B54-30343b">
   <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter&logoColor=white">
   <img alt="Languages" src="https://img.shields.io/badge/languages-13-5b6b8a">
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-Android%20%7C%20Windows%20%7C%20Linux-444444">
 </p>
 
-**NoteBW** — приложение для личных заметок и структурирования материалов расследований. В нём можно вести обычные записи, создавать расследования, хранить сведения об объектах, персонах, событиях и материалах, прикреплять документы и связывать записи между собой.
+NoteBW is an offline-first note-taking and investigation workspace. Create regular notes and structured investigation records, attach files, organize information, and connect related entries. Your main data stays on your device; everyday use does not require an account, a cloud service, or a paid API.
 
-Приложение рассчитано на локальную работу: основные данные хранятся на устройстве. Для обычной работы не нужны аккаунт, облачный сервер или платный API.
+## Interface preview
 
-## Интерфейс
-
-Ниже — предоставленный скриншот раздела «О приложении» из сборки 2.2.19+52. Текст описания в 2.2.19+53 обновлён, поэтому подпись внутри этого снимка относится к предыдущей версии; после проверки нового интерфейса снимок можно заменить.
+The image below is a real screenshot supplied from an earlier build. It shows the **About** section in Settings; it is not a full-window product screenshot. Additional full-screen screenshots can be added as they are captured.
 
 <p align="center">
-  <img src="docs/screenshots/about-panel.webp" alt="NoteBW — раздел О приложении" width="900">
+  <img src="docs/screenshots/about-panel.webp" alt="NoteBW Settings — About section" width="900">
 </p>
 
-## Возможности
+## Features
 
-- **Заметки и рабочие пространства.** Карточки, папки, ярлыки, цвета, закрепление, поиск, архив и корзина с восстановлением.
-- **Материалы расследований.** Шаблоны для расследования, свидетельства/улики, персоны, объектов и событий. Материалы можно связывать с конкретным расследованием.
-- **Редактор.** Форматирование текста, заголовки, цитаты, блоки кода, нумерованные и маркированные списки, чек-листы, отмена и повтор действий.
-- **Связи между материалами.** Внутренние ссылки `[[название записи]]`, обратные ссылки и граф связей с именованными отношениями.
-- **Файлы и документы.** Вложения, текстовые файлы, Markdown, CSV/TSV и поддерживаемые Office-форматы. Исходные Office-файлы сохраняются без преобразования; для редактирования используется внешнее офисное приложение.
-- **Экспорт и резервирование.** Экспорт материалов, JSON-копии и полный ZIP-архив базы с вложениями.
-- **Локальная передача.** Ручная синхронизация между устройствами в одной доверенной локальной сети.
-- **Темы и языки.** Светлая/тёмная тема и 13 встроенных языков интерфейса.
+- **Notes and workspaces:** folders, labels, colors, pinned entries, search, archive, and trash with restore.
+- **Investigation records:** structured templates for cases, evidence/materials, people, assets, and events.
+- **Rich-text editor:** headings, bold/italic/underline/strike, quotes, code, numbered and bulleted lists, checklists, undo, and redo.
+- **Linked knowledge:** internal links using `[[note title]]`, backlinks, and a graph of records with named relationships.
+- **Attachments and documents:** images and files, Markdown/text editing, CSV/TSV tables, and Office document preview.
+- **Backup and export:** JSON export and full ZIP backups that include attachments.
+- **Local transfer:** manual transfer between devices on a trusted local network.
+- **Personalization:** light and dark themes and 13 built-in interface languages.
 
-## Языки интерфейса
+## Interface languages
 
-Русский, English, Deutsch, Español, Français, Italiano, Português, Polski, Українська, Türkçe, 简体中文, 日本語 и 한국어.
+Russian, English, German, Spanish, French, Italian, Portuguese, Polish, Ukrainian, Turkish, Simplified Chinese, Japanese, and Korean.
 
-Переводятся меню, элементы управления, редактор, диалоги, шаблоны и системные подписи. Произвольный текст, который пользователь написал в заметках, автоматически не переводится.
+The interface, built-in templates, editor controls, dialogs, file operations, and settings are localized. User-written paragraphs and document contents are not automatically translated when the UI language changes.
 
-## Платформы
+## Supported release targets
 
-| Платформа | Целевой формат | Сборка в CI |
+| Platform | Package | Build |
 |---|---|---|
-| Linux x86_64 | ZIP/TAR.GZ с Linux bundle | Да |
-| Windows x86_64 | ZIP с Release bundle | Да |
-| Android | APK | Да |
-| macOS / iOS | Flutter-проекты платформ | Не включены в текущий релизный pipeline |
+| Linux x86_64 | TAR.GZ containing the release bundle | GitHub Actions |
+| Windows x86_64 | ZIP containing the release bundle | GitHub Actions |
+| Android | APK | GitHub Actions |
+| macOS / iOS | Project scaffolding is present | Not included in the current release workflow |
 
-Пакеты для Linux, Windows и Android будут публиковаться в GitHub Releases после создания версии-тега `v*`. Сборки из обычных запусков CI доступны как workflow artifacts.
+Open **Releases** to download published packages. CI build artifacts are also available from the Actions workflow runs.
 
-## Установка
+## Build from source
 
-Откройте раздел **Releases** в этом репозитории и скачайте архив для своей платформы. Для Android установите APK. На Windows распакуйте ZIP и запустите `notebw.exe`. На Linux распакуйте архив и запустите `notebw` из папки bundle; необходимые системные библиотеки GTK должны быть установлены.
+Requirements and detailed commands are in [docs/BUILD.md](docs/BUILD.md). A step-by-step usage guide is available in [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
-До появления первого релиза можно собрать приложение из исходников — см. [инструкцию по сборке](docs/BUILD.md).
-
-## Сборка из исходников
-
-Требуются Flutter 3.50.1 и Dart 3.13 или новее в пределах ограничений `pubspec.yaml`.
+Quick start with Flutter 3.50.1:
 
 ```bash
 git clone https://github.com/romablack1/notebw.git
 cd notebw
 flutter pub get
 flutter test
-```
-
-Linux:
-
-```bash
 flutter build linux --release
 ```
 
-Windows (в Windows с установленными Visual Studio Build Tools):
-
-```powershell
-flutter build windows --release
-```
-
-Android:
+For Android:
 
 ```bash
 flutter build apk --release
 ```
 
-Подробности: [docs/BUILD.md](docs/BUILD.md). Пользовательское руководство: [docs/USER_GUIDE_RU.md](docs/USER_GUIDE_RU.md).
+Build Windows on a Windows machine with Visual Studio 2022 and the C++ desktop workload:
 
-## Хранение данных и ограничения
+```powershell
+flutter build windows --release
+```
 
-- Основные материалы хранятся локально на устройстве; удаление исходников приложения не является способом удаления пользовательской базы.
-- Локальная синхронизация в этой версии передаёт данные по HTTP внутри локальной сети с токеном доступа, но без сквозного шифрования. Не открывайте порт синхронизации в интернет и не используйте публичные или недоверенные Wi-Fi-сети.
-- Просмотрщик Office предназначен для просмотра структуры документов, а не для полноценного редактирования. Для изменения оригиналов используется LibreOffice или другое совместимое приложение.
-- NoteBW не является сертифицированной forensic-системой. Хэш SHA-256 помогает обнаруживать изменения файла, но сам по себе не подтверждает происхождение доказательства, время получения или непрерывность цепочки хранения.
+## Data, privacy, and limitations
 
-## Разработка и обратная связь
+- NoteBW stores its main notes and attachments locally by default.
+- The current local-network transfer uses HTTP with an access token, but it does not provide end-to-end encryption. Do not expose its port to the public internet; use it only on a trusted network.
+- The built-in Office viewer is for preview and navigation. Use LibreOffice or another compatible office application to edit original Office files.
+- NoteBW is not a certified forensic evidence-management system. A SHA-256 hash can help detect file changes, but does not by itself establish provenance, acquisition time, or chain of custody.
 
-Репозиторий: [github.com/romablack1/notebw](https://github.com/romablack1/notebw). Ошибки и предложения можно оформлять через [Issues](https://github.com/romablack1/notebw/issues).
+## Contributing and support
 
-## Лицензия
+Use the repository's [Issues](https://github.com/romablack1/notebw/issues) page for bug reports and feature requests.
 
-На данный момент в репозитории не выбрана открытая лицензия. Публичная доступность исходников сама по себе не означает разрешение на их повторное использование, распространение или включение в другие проекты.
+## License
+
+No open-source license has been selected yet. Public visibility of this repository does not grant permission to reuse, modify, or redistribute the source code.
