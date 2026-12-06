@@ -1,0 +1,17 @@
+NoteBW 2.1.2 — исправление зависимостей
+
+1. Исправлен конфликт pub solver:
+   - было: archive ^3.6.1
+   - стало: archive ^4.7.1
+   Причина: flutter_native_splash ^2.4.8 -> image ^4.5.4+ -> archive ^4.x.
+
+2. ZIP-импорт резервных копий, DOCX и PPTX теперь включает проверку CRC (verify: true).
+3. Версия приложения: 2.1.2+23.
+4. Bootstrap GTK/Android из 2.1.1 сохранён.
+
+После распаковки выполните:
+  flutter pub get
+  flutter analyze
+  flutter test
+
+Если pub get завершился успешно, продолжайте сборку.

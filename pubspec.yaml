@@ -1,0 +1,71 @@
+name: notebw
+description: Local workspace for notes and investigation materials. Organize records, attach files, and link related information; data is stored locally.
+publish_to: 'none'
+version: 2.2.19+53
+
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  characters: ^1.4.1
+  shared_preferences: ^2.3.2
+  flutter_markdown: ^0.7.3
+  file_picker: ^8.1.4
+  path_provider: ^2.1.5
+  share_plus: ^10.0.2
+  excel: ^4.0.6
+  archive: ^3.6.1
+  crypto: ^3.0.6
+  open_filex: ^5.0.0
+  path: ^1.9.0
+  pdf: ^3.11.3
+  flutter_staggered_grid_view: ^0.7.0
+  flutter_quill: ^11.6.0
+  markdown: ^7.3.1
+  markdown_quill: ^4.3.0
+  office_viewer: ^0.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_native_splash: 2.4.4
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/
+
+flutter_native_splash:
+  color: "#050505"
+  color_dark: "#050505"
+  image: assets/icon/notebw_splash.png
+  android_gravity: center
+  ios_content_mode: center
+  fullscreen: false
+  android_12:
+    color: "#050505"
+    color_dark: "#050505"
+    image: assets/icon/notebw_android12.png
+    icon_background_color: "#050505"
+    icon_background_color_dark: "#050505"
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/icon/notebw_logo.png
+  remove_alpha_ios: true
+  adaptive_icon_background: "#050505"
+  adaptive_icon_foreground: assets/icon/notebw_logo.png
+  windows:
+    generate: true
+    image_path: assets/icon/notebw_logo.png
+    icon_size: 256
+  macos:
+    generate: true
+    image_path: assets/icon/notebw_logo.png

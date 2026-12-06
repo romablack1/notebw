@@ -1,0 +1,13 @@
+NoteBW 2.2.6+36
+================
+
+Исправление совместимости Flutter Quill 11.6.0
+- Исправлены три fallback-вызова DefaultTextBlockStyle в редакторе.
+- В каждый конструктор добавлен пятый аргумент decoration (null), требуемый API flutter_quill 11.6.0.
+- Изменения не затрагивают содержимое заметок, Delta, форматирование, автонумерацию и сохранение.
+
+Проверка по фактическому логу CachyOS от 2026-12-05:
+- flutter pub get: успешно.
+- flutter test: все 13 тестов прошли.
+- Linux build: остановился только на трёх вызовах DefaultTextBlockStyle с четырьмя аргументами.
+- После исправления требуется повторно выполнить flutter analyze, flutter test и Linux Release на CachyOS.

@@ -1,0 +1,9 @@
+NoteBW 2.2.10+40
+
+- Duplicate investigation titles are collapsed to one visible choice in case selectors.
+- The investigations section shows one card per normalized case title while preserving underlying records and linked materials.
+- Choosing a case prefers the record already linked to the current note; otherwise the oldest record is the stable representative.
+- A new default "Новое расследование" draft is reopened instead of creating another placeholder with the same title. Rename the existing draft before creating a separate case.
+- Creation dates remain visible. Short IDs are no longer shown for duplicate rows because duplicate rows are collapsed.
+- Added unit tests for duplicate grouping, stable representative selection, and distinct/untitled cases.
+- No database records, IDs, attachments, or relationships are deleted or migrated.

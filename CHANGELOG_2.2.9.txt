@@ -1,0 +1,6 @@
+NoteBW 2.2.9+39
+
+- Clarified investigation selection: the dropdown contains one entry per saved investigation; it is not a second create button.
+- Added the creation date to every investigation entry.
+- When investigation titles match (case-insensitive, trimmed), added a stable short ID suffix to distinguish the records.
+- Kept the original investigation records and IDs unchanged. No data migration or deletion is performed.

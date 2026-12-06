@@ -11,7 +11,7 @@ NoteBW is a Flutter application for keeping notes, organizing investigation reco
 - Notes, folders, labels, colors, pinned entries, search, archive, and trash with restore.
 - Investigation workspaces and structured records for evidence, people, assets, and events.
 - Rich-text editor with headings, lists, checklists, quotes, code blocks, undo, and redo.
-- Wiki-style links ([[note title]]), backlinks, and a knowledge graph with named relations.
+- Wiki-style links (`[[note title]]`), backlinks, and a knowledge graph with named relations.
 - File attachments, Markdown/text editing, CSV/TSV tables, and Office document preview.
 - JSON export and full ZIP backups including attachments.
 - Manual device-to-device transfer over a trusted local network.
@@ -25,9 +25,9 @@ User-authored note content is not machine-translated when the UI language change
 
 ## Platforms
 
-The CI pipeline is configured to build Linux x86_64, Windows x86_64, and Android APK packages. macOS and iOS project files are present, but are not part of the current release pipeline.
+The current CI pipeline builds Linux x86_64, Windows x86_64, and Android APK packages. macOS and iOS project files are present, but are not part of the current release pipeline.
 
-See the [Russian user guide](docs/USER_GUIDE_RU.md) and [build instructions](docs/BUILD.md).
+See [the Russian user guide](docs/USER_GUIDE_RU.md) and [build instructions](docs/BUILD.md).
 
 ## Build
 

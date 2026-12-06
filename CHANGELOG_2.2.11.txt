@@ -1,0 +1,6 @@
+NoteBW 2.2.11+41
+
+- Removed duplicate sidebar shortcuts for the graph, file manager, and settings; their actions remain in the top-right app bar.
+- Removed the duplicate create action beside the sidebar labels heading; the top-right + remains the single create entry point.
+- Kept the label and folder filters in the sidebar because they are navigation filters, not duplicate global actions.
+- No note data, attachments, tags, folders, or investigation records are changed.

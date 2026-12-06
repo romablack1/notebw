@@ -2,7 +2,7 @@
 
 ## Требования
 
-- Flutter 3.50.1 (Dart 3.13+ согласно pubspec.yaml).
+- Flutter 3.50.1 (Dart 3.13+ согласно `pubspec.yaml`).
 - Git.
 - Для Linux: CMake, Ninja, clang, pkg-config и GTK 3 development packages.
 - Для Windows: Windows 10/11 и Visual Studio 2022 с workload **Desktop development with C++**.
@@ -27,7 +27,7 @@ sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecre
 flutter build linux --release
 ```
 
-Bundle: build/linux/x64/release/bundle/. Запускаемый файл: build/linux/x64/release/bundle/notebw.
+Bundle: `build/linux/x64/release/bundle/`. Запускаемый файл: `build/linux/x64/release/bundle/notebw`.
 
 ## Windows x86_64
 
@@ -37,7 +37,7 @@ Bundle: build/linux/x64/release/bundle/. Запускаемый файл: build/
 flutter build windows --release
 ```
 
-Bundle: build/windows/x64/runner/Release/. Для распространения упакуйте всю папку Release, а не только notebw.exe.
+Bundle: `build/windows/x64/runner/Release/`. Для распространения упакуйте всю папку `Release`, а не только `notebw.exe`.
 
 ## Android
 
@@ -45,9 +45,9 @@ Bundle: build/windows/x64/runner/Release/. Для распространения
 flutter build apk --release
 ```
 
-APK: build/app/outputs/flutter-apk/app-release.apk.
+APK: `build/app/outputs/flutter-apk/app-release.apk`.
 
-Для публикации в Google Play обычно используют подписанный App Bundle (flutter build appbundle --release) с настроенным ключом подписи. Не добавляйте keystore и пароли в Git.
+Для публикации в Google Play обычно используют подписанный App Bundle (`flutter build appbundle --release`) с настроенным ключом подписи. Не добавляйте keystore и пароли в Git.
 
 ## Тесты и форматирование
 
@@ -61,4 +61,4 @@ flutter analyze
 
 ## GitHub Actions
 
-Workflow .github/workflows/build-release.yml собирает Linux, Windows и Android при push в main, pull request и ручном запуске. Результаты обычных сборок доступны во вкладке **Actions → Artifacts**. При push тега вида v2.2.19+53 workflow создаёт GitHub Release и прикладывает три пакета.
+Workflow `.github/workflows/build-release.yml` собирает Linux, Windows и Android при push в `main`, pull request и ручном запуске. Результаты обычных сборок доступны во вкладке **Actions → Artifacts**. При push тега вида `v2.2.19+53` workflow создаёт GitHub Release и прикладывает три пакета.

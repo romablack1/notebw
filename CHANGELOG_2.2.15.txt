@@ -1,0 +1,5 @@
+NoteBW 2.2.15+45
+- Removed the manual Save button from the note editor; edits continue to save automatically.
+- Removed the persistent bottom autosave/status bar, including the repeated “Сохранено на устройстве” message.
+- Autosave remains debounced and serialized; save errors are still reported, successful saves are silent.
+- Kept explicit persistence before exports, attachment updates and destructive actions.
