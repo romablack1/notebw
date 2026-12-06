@@ -16,10 +16,8 @@ NoteBW is an offline-first note-taking and investigation workspace. Create regul
 
 ## Interface preview
 
-The image below is a real screenshot supplied from an earlier build. It shows the **About** section in Settings; it is not a full-window product screenshot. Additional full-screen screenshots can be added as they are captured.
-
 <p align="center">
-  <img src="docs/screenshots/about-panel.webp" alt="NoteBW Settings — About section" width="900">
+  <img width="1279" height="717" alt="image" src="https://github.com/user-attachments/assets/2f54e677-8a9e-4eb6-b07d-1c453c70922f" />
 </p>
 
 ## Features
