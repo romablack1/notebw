@@ -132,7 +132,10 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
   /// Rewrites only exact built-in template labels in the live Quill document.
   /// Ordinary user paragraphs and headings are not translated or overwritten.
   bool _applyTemplateLocalization(String languageCode) {
-    final translations = templateLineTranslations(widget.note.type, languageCode);
+    final translations = templateLineTranslations(
+      widget.note.type,
+      languageCode,
+    );
     if (translations.isEmpty) return false;
 
     final plainText = _quill.document.toPlainText();
@@ -504,10 +507,9 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
           await FileService.exportPowerPoint(widget.note);
           break;
         case 'xlsx':
-          await FileService.exportExcel(
-            [widget.note],
-            languageCode: Localizations.localeOf(context).languageCode,
-          );
+          await FileService.exportExcel([
+            widget.note,
+          ], languageCode: Localizations.localeOf(context).languageCode);
           break;
         case 'md':
           await FileService.exportMarkdown(widget.note);
@@ -804,10 +806,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                           note.title,
                         );
                   final subtitle =
-                      '${tr(context, 'case.created')} ${formatCaseCreatedDate(
-                        note.created,
-                        languageCode: Localizations.localeOf(context).languageCode,
-                      )}';
+                      '${tr(context, 'case.created')} ${formatCaseCreatedDate(note.created, languageCode: Localizations.localeOf(context).languageCode)}';
 
                   return DropdownMenuItem<String?>(
                     value: note.id,
@@ -1225,9 +1224,8 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
 
   Widget _editorBody() {
     final theme = Theme.of(context);
-    final safeBaseTextStyle = (theme.textTheme.bodyMedium ??
-            const TextStyle(fontSize: 14))
-        .copyWith(
+    final safeBaseTextStyle =
+        (theme.textTheme.bodyMedium ?? const TextStyle(fontSize: 14)).copyWith(
           color: theme.colorScheme.onSurface,
           fontWeight: FontWeight.w400,
           decoration: TextDecoration.none,
@@ -1243,176 +1241,185 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
           builder: (editorContext) {
             final theme = Theme.of(editorContext);
             final defaults = DefaultStyles.getInstance(editorContext);
-    final baseParagraph = defaults.paragraph;
-    final normalParagraphStyle =
-        (baseParagraph?.style ??
-                theme.textTheme.bodyMedium ??
-                const TextStyle(fontSize: 14))
-            .copyWith(
-              color: theme.colorScheme.onSurface,
-              fontWeight: FontWeight.w400,
-              decoration: TextDecoration.none,
+            final baseParagraph = defaults.paragraph;
+            final normalParagraphStyle =
+                (baseParagraph?.style ??
+                        theme.textTheme.bodyMedium ??
+                        const TextStyle(fontSize: 14))
+                    .copyWith(
+                      color: theme.colorScheme.onSurface,
+                      fontWeight: FontWeight.w400,
+                      decoration: TextDecoration.none,
+                    );
+            DefaultTextBlockStyle blockStyle(TextStyle style) =>
+                DefaultTextBlockStyle(
+                  style,
+                  HorizontalSpacing.zero,
+                  VerticalSpacing.zero,
+                  VerticalSpacing.zero,
+                  null,
+                );
+
+            DefaultTextBlockStyle headingStyle(
+              DefaultTextBlockStyle? base,
+              double fontSize,
+              FontWeight weight,
+            ) {
+              final source = base ?? blockStyle(normalParagraphStyle);
+              return source.copyWith(
+                style: source.style.copyWith(
+                  fontSize: fontSize,
+                  fontWeight: weight,
+                  height: 1.24,
+                  color: theme.colorScheme.onSurface,
+                  decoration: TextDecoration.none,
+                ),
+              );
+            }
+
+            final paragraph =
+                baseParagraph?.copyWith(style: normalParagraphStyle) ??
+                blockStyle(normalParagraphStyle);
+
+            final placeholderBase =
+                defaults.placeHolder ?? blockStyle(normalParagraphStyle);
+            final placeholderStyle = placeholderBase.copyWith(
+              style: placeholderBase.style.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+                fontSize: theme.textTheme.bodyMedium?.fontSize ?? 13,
+                fontWeight: FontWeight.w400,
+                decoration: TextDecoration.none,
+              ),
             );
-    DefaultTextBlockStyle blockStyle(TextStyle style) => DefaultTextBlockStyle(
-      style,
-      HorizontalSpacing.zero,
-      VerticalSpacing.zero,
-      VerticalSpacing.zero,
-      null,
-    );
+            final h1 = headingStyle(defaults.h1, 24, FontWeight.w700);
+            final h2 = headingStyle(defaults.h2, 19, FontWeight.w700);
+            final h3 = headingStyle(defaults.h3, 16, FontWeight.w600);
+            final h4 = headingStyle(defaults.h4, 15, FontWeight.w600);
+            final h5 = headingStyle(defaults.h5, 14, FontWeight.w600);
+            final h6 = headingStyle(defaults.h6, 13, FontWeight.w600);
+            final codeBase =
+                defaults.code ??
+                DefaultTextBlockStyle(
+                  const TextStyle(fontFamily: 'monospace', fontSize: 13),
+                  HorizontalSpacing.zero,
+                  VerticalSpacing.zero,
+                  VerticalSpacing.zero,
+                  null,
+                );
+            final codeBlock = codeBase.copyWith(
+              style: codeBase.style.copyWith(
+                fontFamily: 'monospace',
+                fontWeight: FontWeight.w400,
+                fontSize: 13,
+                color: theme.colorScheme.onSurface,
+                decoration: TextDecoration.none,
+              ),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surfaceContainerHighest,
+                borderRadius: BorderRadius.circular(9),
+                border: Border.all(
+                  color: theme.dividerColor.withValues(alpha: .55),
+                ),
+              ),
+            );
+            final quoteBase =
+                defaults.quote ??
+                DefaultTextBlockStyle(
+                  normalParagraphStyle,
+                  HorizontalSpacing.zero,
+                  VerticalSpacing.zero,
+                  VerticalSpacing.zero,
+                  null,
+                );
+            final quoteBlock = quoteBase.copyWith(
+              style: quoteBase.style.copyWith(
+                fontWeight: FontWeight.w400,
+                fontStyle: FontStyle.italic,
+                color: theme.colorScheme.onSurface,
+                decoration: TextDecoration.none,
+              ),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.primary.withValues(alpha: .055),
+                border: Border(
+                  left: BorderSide(color: theme.colorScheme.primary, width: 3),
+                ),
+                borderRadius: const BorderRadius.horizontal(
+                  right: Radius.circular(8),
+                ),
+              ),
+            );
+            final editorStyles = defaults.merge(
+              DefaultStyles(
+                h1: h1,
+                h2: h2,
+                h3: h3,
+                h4: h4,
+                h5: h5,
+                h6: h6,
+                paragraph: paragraph,
+                placeHolder: placeholderStyle,
+                code: codeBlock,
+                quote: quoteBlock,
+              ),
+            );
 
-    DefaultTextBlockStyle headingStyle(
-      DefaultTextBlockStyle? base,
-      double fontSize,
-      FontWeight weight,
-    ) {
-      final source = base ?? blockStyle(normalParagraphStyle);
-      return source.copyWith(
-        style: source.style.copyWith(
-          fontSize: fontSize,
-          fontWeight: weight,
-          height: 1.24,
-          color: theme.colorScheme.onSurface,
-          decoration: TextDecoration.none,
-        ),
-      );
-    }
-
-    final paragraph =
-        baseParagraph?.copyWith(style: normalParagraphStyle) ??
-        blockStyle(normalParagraphStyle);
-
-    final placeholderBase =
-        defaults.placeHolder ?? blockStyle(normalParagraphStyle);
-    final placeholderStyle = placeholderBase.copyWith(
-      style: placeholderBase.style.copyWith(
-        color: theme.colorScheme.onSurfaceVariant,
-        fontSize: theme.textTheme.bodyMedium?.fontSize ?? 13,
-        fontWeight: FontWeight.w400,
-        decoration: TextDecoration.none,
-      ),
-    );
-    final h1 = headingStyle(defaults.h1, 24, FontWeight.w700);
-    final h2 = headingStyle(defaults.h2, 19, FontWeight.w700);
-    final h3 = headingStyle(defaults.h3, 16, FontWeight.w600);
-    final h4 = headingStyle(defaults.h4, 15, FontWeight.w600);
-    final h5 = headingStyle(defaults.h5, 14, FontWeight.w600);
-    final h6 = headingStyle(defaults.h6, 13, FontWeight.w600);
-    final codeBase =
-        defaults.code ??
-        DefaultTextBlockStyle(
-          const TextStyle(fontFamily: 'monospace', fontSize: 13),
-          HorizontalSpacing.zero,
-          VerticalSpacing.zero,
-          VerticalSpacing.zero,
-          null,
-        );
-    final codeBlock = codeBase.copyWith(
-      style: codeBase.style.copyWith(
-        fontFamily: 'monospace',
-        fontWeight: FontWeight.w400,
-        fontSize: 13,
-        color: theme.colorScheme.onSurface,
-        decoration: TextDecoration.none,
-      ),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(9),
-        border: Border.all(
-          color: theme.dividerColor.withValues(alpha: .55),
-        ),
-      ),
-    );
-    final quoteBase =
-        defaults.quote ??
-        DefaultTextBlockStyle(
-          normalParagraphStyle,
-          HorizontalSpacing.zero,
-          VerticalSpacing.zero,
-          VerticalSpacing.zero,
-          null,
-        );
-    final quoteBlock = quoteBase.copyWith(
-      style: quoteBase.style.copyWith(
-        fontWeight: FontWeight.w400,
-        fontStyle: FontStyle.italic,
-        color: theme.colorScheme.onSurface,
-        decoration: TextDecoration.none,
-      ),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.primary.withValues(alpha: .055),
-        border: Border(
-          left: BorderSide(
-            color: theme.colorScheme.primary,
-            width: 3,
-          ),
-        ),
-        borderRadius: const BorderRadius.horizontal(right: Radius.circular(8)),
-      ),
-    );
-    final editorStyles = defaults.merge(
-      DefaultStyles(
-        h1: h1,
-        h2: h2,
-        h3: h3,
-        h4: h4,
-        h5: h5,
-        h6: h6,
-        paragraph: paragraph,
-        placeHolder: placeholderStyle,
-        code: codeBlock,
-        quote: quoteBlock,
-      ),
-    );
-
-    final edit = Container(
-      color: theme.colorScheme.surface,
-      padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 8),
-      child: CallbackShortcuts(
-        bindings: <ShortcutActivator, VoidCallback>{
-          const SingleActivator(LogicalKeyboardKey.keyZ, control: true): () {
-            if (_quill.hasUndo) _quill.undo();
-          },
-          const SingleActivator(LogicalKeyboardKey.keyY, control: true): () {
-            if (_quill.hasRedo) _quill.redo();
-          },
-          const SingleActivator(
-            LogicalKeyboardKey.keyZ,
-            control: true,
-            shift: true,
-          ): () {
-            if (_quill.hasRedo) _quill.redo();
-          },
-          const SingleActivator(LogicalKeyboardKey.keyZ, meta: true): () {
-            if (_quill.hasUndo) _quill.undo();
-          },
-          const SingleActivator(
-            LogicalKeyboardKey.keyZ,
-            meta: true,
-            shift: true,
-          ): () {
-            if (_quill.hasRedo) _quill.redo();
-          },
-        },
-        child: QuillEditor.basic(
-          controller: _quill,
-          focusNode: _editorFocus,
-          config: QuillEditorConfig(
-            expands: true,
-            scrollable: true,
-            padding: const EdgeInsets.fromLTRB(6, 8, 6, 28),
-            placeholder: tr(editorContext, 'editor.startWriting'),
-            customStyles: editorStyles,
-            customLeadingBlockBuilder: _numberedListLeading,
-            // Standard Markdown shortcuts; `1) ` is handled by onReplaceText
-            // above so it also works with Android/iOS soft keyboards.
-            spaceShortcutEvents: standardSpaceShorcutEvents,
-            characterShortcutEvents: standardCharactersShortcutEvents,
-            showCodeBlockLineNumbers: true,
-          ),
-        ),
-      ),
-    );
+            final edit = Container(
+              color: theme.colorScheme.surface,
+              padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 8),
+              child: CallbackShortcuts(
+                bindings: <ShortcutActivator, VoidCallback>{
+                  const SingleActivator(
+                    LogicalKeyboardKey.keyZ,
+                    control: true,
+                  ): () {
+                    if (_quill.hasUndo) _quill.undo();
+                  },
+                  const SingleActivator(
+                    LogicalKeyboardKey.keyY,
+                    control: true,
+                  ): () {
+                    if (_quill.hasRedo) _quill.redo();
+                  },
+                  const SingleActivator(
+                    LogicalKeyboardKey.keyZ,
+                    control: true,
+                    shift: true,
+                  ): () {
+                    if (_quill.hasRedo) _quill.redo();
+                  },
+                  const SingleActivator(
+                    LogicalKeyboardKey.keyZ,
+                    meta: true,
+                  ): () {
+                    if (_quill.hasUndo) _quill.undo();
+                  },
+                  const SingleActivator(
+                    LogicalKeyboardKey.keyZ,
+                    meta: true,
+                    shift: true,
+                  ): () {
+                    if (_quill.hasRedo) _quill.redo();
+                  },
+                },
+                child: QuillEditor.basic(
+                  controller: _quill,
+                  focusNode: _editorFocus,
+                  config: QuillEditorConfig(
+                    expands: true,
+                    scrollable: true,
+                    padding: const EdgeInsets.fromLTRB(6, 8, 6, 28),
+                    placeholder: tr(editorContext, 'editor.startWriting'),
+                    customStyles: editorStyles,
+                    customLeadingBlockBuilder: _numberedListLeading,
+                    // Standard Markdown shortcuts; `1) ` is handled by onReplaceText
+                    // above so it also works with Android/iOS soft keyboards.
+                    spaceShortcutEvents: standardSpaceShorcutEvents,
+                    characterShortcutEvents: standardCharactersShortcutEvents,
+                    showCodeBlockLineNumbers: true,
+                  ),
+                ),
+              ),
+            );
 
             return edit;
           },
