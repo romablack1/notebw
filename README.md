@@ -6,7 +6,7 @@
 </div>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-2.2.19%2B57-30343b">
+  <img alt="Version" src="https://img.shields.io/badge/version-2.2.19%2B58-30343b">
   <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter&logoColor=white">
   <img alt="Languages" src="https://img.shields.io/badge/languages-13-5b6b8a">
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-Android%20%7C%20Windows%20%7C%20Linux-444444">
