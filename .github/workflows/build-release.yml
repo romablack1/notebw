@@ -83,10 +83,71 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+
+  macos:
+    name: macOS app (unsigned)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test
+      - name: Build macOS app
+        run: flutter build macos --release --no-codesign
+      - name: Package macOS app
+        run: |
+          APP_PATH="$(find build/macos/Build/Products/Release -maxdepth 1 -type d -name '*.app' -print -quit)"
+          if [ -z "$APP_PATH" ]; then
+            echo "No macOS .app bundle was produced."
+            find build/macos/Build/Products/Release -maxdepth 2 -print || true
+            exit 1
+          fi
+          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" notebw-macos-unsigned.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notebw-macos-unsigned
+          path: notebw-macos-unsigned.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  ios:
+    name: iOS app (unsigned)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test
+      - name: Build iOS app without Apple signing
+        run: flutter build ios --release --no-codesign
+      - name: Package unsigned iOS app bundle
+        run: |
+          APP_PATH="build/ios/iphoneos/Runner.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "No iOS Runner.app bundle was produced."
+            find build/ios -maxdepth 4 -print || true
+            exit 1
+          fi
+          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" notebw-ios-unsigned-app.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notebw-ios-unsigned
+          path: notebw-ios-unsigned-app.zip
+          if-no-files-found: error
+          retention-days: 30
+
   publish-release:
     name: Publish GitHub Release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [linux, windows, android]
+    needs: [linux, windows, android, macos, ios]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -101,6 +162,14 @@ jobs:
           cp release-assets/notebw-linux-x64/notebw-linux-x64.tar.gz dist/
           cp release-assets/notebw-windows-x64/notebw-windows-x64.zip dist/
           cp release-assets/notebw-android-apk/app-release.apk dist/notebw-android-universal.apk
+          cp release-assets/notebw-macos-unsigned/notebw-macos-unsigned.zip dist/
+          cp release-assets/notebw-ios-unsigned/notebw-ios-unsigned-app.zip dist/
+          cat > dist/APPLE-PLATFORMS-NOTICE.txt <<'EOF'
+          Apple platform packages in this release are unsigned build artifacts.
+          macOS: remove quarantine only if you trust this build, and sign/notarize before public distribution.
+          iOS: the ZIP contains Runner.app, not an installable signed IPA. Open the project in Xcode,
+          select your Apple Developer Team, configure bundle signing and provisioning, then archive/export.
+          EOF
       - uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
@@ -108,3 +177,6 @@ jobs:
             dist/notebw-linux-x64.tar.gz
             dist/notebw-windows-x64.zip
             dist/notebw-android-universal.apk
+            dist/notebw-macos-unsigned.zip
+            dist/notebw-ios-unsigned-app.zip
+            dist/APPLE-PLATFORMS-NOTICE.txt
