@@ -1,0 +1,44 @@
+# Changelog
+
+## 2.2.19+54
+
+- Fixed Android 12+ launch theme resources by removing an invalid platform attribute reference. The normal Flutter theme continues to be declared through the activity metadata.
+- Switched the public project documentation to English and consolidated the release notes.
+- Updated the build workflow to run release packaging on version tags, avoiding duplicate full builds on both the branch push and the tag push.
+
+## 2.2.19+53
+
+- Rewrote the in-app **About** text to describe NoteBW plainly: a local workspace for notes and investigation records.
+- Added translations for the About description across all 13 built-in interface languages.
+- Added the public project overview, build instructions, user guide, application logo, and an interface screenshot.
+- Added GitHub Actions jobs for Linux x86_64, Windows x86_64, and Android APK release builds.
+
+## 2.2.19+52
+
+- Added ten interface languages: Spanish, French, Italian, Portuguese, Polish, Ukrainian, Turkish, Simplified Chinese, Japanese, and Korean.
+- Added backward compatibility for the older built-in asset heading “Asset / object”, allowing recognized template labels in existing records to switch language.
+- Expanded localization across the editor, file operations, Office viewer, settings, graph, archive, trash, and built-in investigation templates.
+- Localized dates and built-in labels in generated Markdown, CSV, and spreadsheet templates.
+- User-authored paragraphs and document contents remain unchanged when switching the interface language.
+
+## 2.2.18
+
+- Moved last-edited time and word/character counts into the note editor.
+- Improved Markdown rendering in note cards, including headings, emphasis, links, quotes, lists, checklists, tables, and code.
+- Added clearer preview truncation and checklist markers.
+- Added editor undo/redo controls and keyboard shortcuts.
+- Introduced the initial Russian, English, and German interface localization.
+
+## 2.2.0–2.2.16
+
+- Introduced the adaptive card-based home screen, pinned notes, colors, labels, folders, search, archive, and recoverable trash.
+- Built the rich-text editor around Flutter Quill, with headings, lists, checklists, formatting controls, and automatic saving.
+- Added investigation workspaces, structured evidence/person/asset/event records, internal links, named relationships, backlinks, and the knowledge graph.
+- Added Office preview and handoff to external office applications for editing original documents.
+- Improved attachment handling and SHA-256 calculation, backup/restore behavior, case selection, duplicate investigation handling, and editor compatibility across Flutter Quill versions.
+- Refined the desktop layout and removed redundant controls while preserving note data and attachments.
+
+## Earlier 2.1.x releases
+
+- Improved dependency compatibility and archive import validation.
+- Hardened attachment streaming and SHA-256 calculation so large files do not need to be read fully into memory.
