@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Releases and downloads
+    url: https://github.com/romablack1/notebw/releases
+    about: Download the latest NoteBW builds for supported platforms.
+  - name: User guide
+    url: https://github.com/romablack1/notebw/blob/main/docs/USER_GUIDE.md
+    about: Read the English user guide before opening a usage question.
+  - name: Build instructions
+    url: https://github.com/romablack1/notebw/blob/main/docs/BUILD.md
+    about: Set up the development environment and build NoteBW from source.
