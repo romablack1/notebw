@@ -18,7 +18,7 @@ dependencies:
   path_provider: ^2.1.5
   share_plus: ^10.0.2
   excel: ^4.0.6
-  archive: ^4.5.0
+  archive: ^3.6.1
   crypto: ^3.0.6
   open_filex: ^5.0.0
   path: ^1.9.0
@@ -33,27 +33,12 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
-  flutter_native_splash: ^2.4.8
   flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
   assets:
     - assets/icon/
-
-flutter_native_splash:
-  color: "#050505"
-  color_dark: "#050505"
-  image: assets/icon/notebw_splash.png
-  android_gravity: center
-  ios_content_mode: center
-  fullscreen: false
-  android_12:
-    color: "#050505"
-    color_dark: "#050505"
-    image: assets/icon/notebw_android12.png
-    icon_background_color: "#050505"
-    icon_background_color_dark: "#050505"
 
 flutter_launcher_icons:
   android: true
