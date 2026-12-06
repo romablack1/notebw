@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.19+55
+
+- Added GitHub Actions builds for macOS and iOS using macOS runners.
+- macOS artifact is an unsigned app bundle ZIP; Developer ID signing and notarization are not configured.
+- iOS artifact is an unsigned Runner.app bundle ZIP, not a ready-to-install IPA. Apple signing and provisioning are required for device installation and distribution.
+- Release workflow now waits for Linux, Windows, Android, macOS, and iOS jobs before publishing.
+
 ## 2.2.19+54
 
 - Fixed Android 12+ launch theme resources by removing an invalid platform attribute reference. The normal Flutter theme continues to be declared through the activity metadata.
