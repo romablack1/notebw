@@ -1,14 +1,14 @@
-# Сборка NoteBW из исходников
+# Building NoteBW
 
-## Требования
+## Requirements
 
-- Flutter 3.50.1 (Dart 3.13+ согласно `pubspec.yaml`).
+- Flutter **3.50.1** (use the version pinned in the CI workflow).
 - Git.
-- Для Linux: CMake, Ninja, clang, pkg-config и GTK 3 development packages.
-- Для Windows: Windows 10/11 и Visual Studio 2022 с workload **Desktop development with C++**.
-- Для Android: Android SDK, Android SDK Platform, Build Tools и JDK 17.
+- Linux: CMake, Ninja, Clang, pkg-config, GTK 3 development packages, and libsecret development files.
+- Windows: Windows 10/11 and Visual Studio 2022 with the **Desktop development with C++** workload.
+- Android: Android SDK, Android SDK Platform and Build Tools, and JDK 17.
 
-## Получение исходников
+## Get the source
 
 ```bash
 git clone https://github.com/romablack1/notebw.git
@@ -19,7 +19,7 @@ flutter test
 
 ## Linux x86_64
 
-На Ubuntu/Debian runner необходимые пакеты устанавливаются так:
+On Ubuntu/Debian:
 
 ```bash
 sudo apt-get update
@@ -27,29 +27,37 @@ sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecre
 flutter build linux --release
 ```
 
-Bundle: `build/linux/x64/release/bundle/`. Запускаемый файл: `build/linux/x64/release/bundle/notebw`.
+The runnable bundle is located at `build/linux/x64/release/bundle/`. The executable is `notebw`. Keep the entire bundle directory when packaging the application.
+
+On Arch Linux or CachyOS, install the equivalent packages with pacman, then run the same Flutter commands.
 
 ## Windows x86_64
 
-В терминале PowerShell на Windows с установленным Visual Studio C++ toolchain:
+Build on a Windows host with Visual Studio 2022 C++ build tools:
 
 ```powershell
+flutter pub get
+flutter test
 flutter build windows --release
 ```
 
-Bundle: `build/windows/x64/runner/Release/`. Для распространения упакуйте всю папку `Release`, а не только `notebw.exe`.
+The distributable folder is `build/windows/x64/runner/Release/`. Package the complete folder, not only `notebw.exe`.
 
 ## Android
 
+Install Android SDK Platform, Build Tools, command-line tools, and JDK 17:
+
 ```bash
+flutter pub get
+flutter test
 flutter build apk --release
 ```
 
-APK: `build/app/outputs/flutter-apk/app-release.apk`.
+APK output: `build/app/outputs/flutter-apk/app-release.apk`.
 
-Для публикации в Google Play обычно используют подписанный App Bundle (`flutter build appbundle --release`) с настроенным ключом подписи. Не добавляйте keystore и пароли в Git.
+For Google Play distribution, configure a private release keystore and build an Android App Bundle with `flutter build appbundle --release`. Never commit keystores or signing passwords to Git.
 
-## Тесты и форматирование
+## Tests, formatting, and analysis
 
 ```bash
 dart format lib test
@@ -57,8 +65,17 @@ flutter test
 flutter analyze
 ```
 
-Перед релизом проверьте приложение на реальных устройствах и убедитесь, что резервное копирование/восстановление работает с тестовой базой.
+Run the tests and a release build for each target before publishing a version. Test backup and restore with a separate sample database.
 
 ## GitHub Actions
 
-Workflow `.github/workflows/build-release.yml` собирает Linux, Windows и Android при push в `main`, pull request и ручном запуске. Результаты обычных сборок доступны во вкладке **Actions → Artifacts**. При push тега вида `v2.2.19+53` workflow создаёт GitHub Release и прикладывает три пакета.
+The workflow at `.github/workflows/build-release.yml` builds Linux x86_64, Windows x86_64, and Android APK packages when a version tag matching `v*` is pushed. Pull requests and manual workflow runs also execute the build jobs.
+
+A successful tag build publishes a GitHub Release with all three packages. Non-release pull request or manual workflow artifacts are available under **Actions → workflow run → Artifacts**.
+
+For the current project version, create and push a tag such as:
+
+```bash
+git tag -a "v2.2.19+54" -m "NoteBW 2.2.19+54"
+git push origin "v2.2.19+54"
+```
