@@ -2,6 +2,14 @@
 
 ## 2.2.19+55
 
+- Fixed Android release compilation by setting `compileSdk` to API 36, required by the current Android lifecycle plugin.
+- Updated `flutter_native_splash` to 2.4.8, which includes the Swift Package Manager compatibility fixes needed by recent Flutter iOS/macOS builds.
+- Corrected the macOS CI command: `flutter build macos` does not accept the iOS-only `--no-codesign` option.
+- Updated GitHub Actions dependencies to Node.js 24-compatible releases and added installation of Android SDK Platform 36.
+- Release workflow includes Linux, Windows, Android, macOS, and unsigned iOS build jobs.
+
+## 2.2.19+55
+
 - Added GitHub Actions builds for macOS and iOS using macOS runners.
 - macOS artifact is an unsigned app bundle ZIP; Developer ID signing and notarization are not configured.
 - iOS artifact is an unsigned Runner.app bundle ZIP, not a ready-to-install IPA. Apple signing and provisioning are required for device installation and distribution.
