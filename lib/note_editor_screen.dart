@@ -1223,14 +1223,24 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
     );
   }
 
-  Widget _editorBody() {
-    final defaults = DefaultStyles.getInstance(context);
+  Widget _editorBody() => Material(
+    type: MaterialType.transparency,
+    child: Builder(
+      builder: (editorContext) {
+        final theme = Theme.of(editorContext);
+        // Get Quill defaults below a Material ancestor. The State context is
+        // above the Scaffold and can inherit Flutter's red/yellow error style.
+        final defaults = DefaultStyles.getInstance(editorContext);
     final baseParagraph = defaults.paragraph;
     final normalParagraphStyle =
         (baseParagraph?.style ??
-                Theme.of(context).textTheme.bodyMedium ??
+                theme.textTheme.bodyMedium ??
                 const TextStyle(fontSize: 14))
-            .copyWith(fontWeight: FontWeight.w400);
+            .copyWith(
+              color: theme.colorScheme.onSurface,
+              fontWeight: FontWeight.w400,
+              decoration: TextDecoration.none,
+            );
     DefaultTextBlockStyle blockStyle(TextStyle style) => DefaultTextBlockStyle(
       style,
       HorizontalSpacing.zero,
@@ -1250,6 +1260,8 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
           fontSize: fontSize,
           fontWeight: weight,
           height: 1.24,
+          color: theme.colorScheme.onSurface,
+          decoration: TextDecoration.none,
         ),
       );
     }
@@ -1257,6 +1269,17 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
     final paragraph =
         baseParagraph?.copyWith(style: normalParagraphStyle) ??
         blockStyle(normalParagraphStyle);
+
+    final placeholderBase =
+        defaults.placeHolder ?? blockStyle(normalParagraphStyle);
+    final placeholderStyle = placeholderBase.copyWith(
+      style: placeholderBase.style.copyWith(
+        color: theme.colorScheme.onSurfaceVariant,
+        fontSize: theme.textTheme.bodyMedium?.fontSize ?? 13,
+        fontWeight: FontWeight.w400,
+        decoration: TextDecoration.none,
+      ),
+    );
     final h1 = headingStyle(defaults.h1, 24, FontWeight.w700);
     final h2 = headingStyle(defaults.h2, 19, FontWeight.w700);
     final h3 = headingStyle(defaults.h3, 16, FontWeight.w600);
@@ -1277,12 +1300,14 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
         fontFamily: 'monospace',
         fontWeight: FontWeight.w400,
         fontSize: 13,
+        color: theme.colorScheme.onSurface,
+        decoration: TextDecoration.none,
       ),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        color: theme.colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(9),
         border: Border.all(
-          color: Theme.of(context).dividerColor.withValues(alpha: .55),
+          color: theme.dividerColor.withValues(alpha: .55),
         ),
       ),
     );
@@ -1299,12 +1324,14 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
       style: quoteBase.style.copyWith(
         fontWeight: FontWeight.w400,
         fontStyle: FontStyle.italic,
+        color: theme.colorScheme.onSurface,
+        decoration: TextDecoration.none,
       ),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primary.withValues(alpha: .055),
+        color: theme.colorScheme.primary.withValues(alpha: .055),
         border: Border(
           left: BorderSide(
-            color: Theme.of(context).colorScheme.primary,
+            color: theme.colorScheme.primary,
             width: 3,
           ),
         ),
@@ -1320,13 +1347,14 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
         h5: h5,
         h6: h6,
         paragraph: paragraph,
+        placeHolder: placeholderStyle,
         code: codeBlock,
         quote: quoteBlock,
       ),
     );
 
     final edit = Container(
-      color: Theme.of(context).colorScheme.surface,
+      color: theme.colorScheme.surface,
       padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 8),
       child: CallbackShortcuts(
         bindings: <ShortcutActivator, VoidCallback>{
@@ -1361,7 +1389,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
             expands: true,
             scrollable: true,
             padding: const EdgeInsets.fromLTRB(6, 8, 6, 28),
-            placeholder: tr(context, 'editor.startWriting'),
+            placeholder: tr(editorContext, 'editor.startWriting'),
             customStyles: editorStyles,
             customLeadingBlockBuilder: _numberedListLeading,
             // Standard Markdown shortcuts; `1) ` is handled by onReplaceText
@@ -1374,8 +1402,10 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
       ),
     );
 
-    return edit;
-  }
+        return edit;
+      },
+    ),
+  );
 
   Widget _tableOfContents() {
     final markdown = DeltaToMarkdown().convert(_quill.document.toDelta());
