@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.19+58
+
+- Removed the invalid root Gradle `afterEvaluate` compileSdk override that failed when Flutter had already evaluated a subproject.
+- Pinned `file_picker 10.3.10`. This release sets its Android library compileSdk from `flutter.compileSdkVersion`, while retaining the `FilePickerResult` API used by NoteBW.
+- Kept the application compileSdk at Android API 36; the CI installs Android SDK Platform 36.
+- Avoided the retracted `file_picker 10.3.11` release and the breaking API changes introduced in file_picker 11/12.
+
 ## 2.2.19+57
 
 - Fixed Android plugin module AAR metadata by enforcing compileSdk API 36 across Android subprojects, including the `file_picker` library module. The app already compiled against API 36, but the plugin module had remained on API 34.
