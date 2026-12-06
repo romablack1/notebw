@@ -65,7 +65,7 @@ Build on a Mac with Xcode:
 ```bash
 flutter pub get
 flutter test
-flutter build macos --release --no-codesign
+flutter build macos --release
 ```
 
 The app bundle is produced under `build/macos/Build/Products/Release/*.app`. The GitHub Actions artifact is an unsigned ZIP; it is not Developer ID signed or notarized. For public distribution, configure Apple Developer signing and notarization.
