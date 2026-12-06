@@ -1,0 +1,78 @@
+name: Bug report
+description: Report a reproducible problem in NoteBW.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not attach real investigation records, private documents, credentials, or personal data. Use synthetic examples.
+  - type: input
+    id: version
+    attributes:
+      label: NoteBW version
+      description: For example, 2.2.19+59.
+      placeholder: 2.2.19+59
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android
+        - Windows
+        - Linux
+        - macOS
+        - iOS
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device and OS version
+      description: Include device model and OS version when relevant.
+      placeholder: Android 15, Pixel 8a
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the exact steps that reproduce the problem.
+      placeholder: |
+        1. Open a note
+        2. Type some text
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      placeholder: What happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or additional context
+      description: Remove tokens, personal data, and private investigation information before posting.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Optional screenshots or files
+      description: Only attach material that is safe to make public. Use synthetic/demo data.
+    validations:
+      required: false
