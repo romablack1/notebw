@@ -6,7 +6,7 @@
 - Git.
 - Linux: CMake, Ninja, Clang, pkg-config, GTK 3 development packages, and libsecret development files.
 - Windows: Windows 10/11 and Visual Studio 2022 with the **Desktop development with C++** workload.
-- Android: Android SDK, Android SDK Platform and Build Tools, and JDK 17.
+- Android: Android SDK Platform 36, Android SDK Build Tools, command-line tools, and JDK 17.
 - macOS/iOS: a Mac with Xcode installed. A paid Apple Developer account is not needed to compile unsigned bundles, but signing and distribution to devices require Apple signing credentials.
 
 ## Get the source
