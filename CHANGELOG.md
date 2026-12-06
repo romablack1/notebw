@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.19+57
+
+- Fixed Android plugin module AAR metadata by enforcing compileSdk API 36 across Android subprojects, including the `file_picker` library module. The app already compiled against API 36, but the plugin module had remained on API 34.
+- Kept `file_picker 8.3.7` and its existing Dart API to avoid a major-version migration.
+- The previous +56 workflow had successful Linux, Windows, macOS, and iOS jobs; Android was the only failed platform. macOS runner queue notices were informational.
+
 ## 2.2.19+56
 
 - Removed the code-generation-only `flutter_native_splash` plugin from the app dependency graph. Its generated Android and iOS splash resources are already checked into the repository; excluding the generator avoids its Xcode Swift Package Manager integration during app builds.
