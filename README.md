@@ -96,7 +96,7 @@ flutter build windows --release
 
 ## Contributing and support
 
-Use the repository's [Issues](https://github.com/romablack1/notebw/issues) page for bug reports and feature requests.
+Contributions are welcome. Read the [contribution guide](CONTRIBUTING.md) before opening a pull request. Use the [bug report](https://github.com/romablack1/notebw/issues/new?template=bug_report.yml) or [feature request](https://github.com/romablack1/notebw/issues/new?template=feature_request.yml) forms to share feedback.
 
 ## License
 
