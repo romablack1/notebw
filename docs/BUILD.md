@@ -7,6 +7,7 @@
 - Linux: CMake, Ninja, Clang, pkg-config, GTK 3 development packages, and libsecret development files.
 - Windows: Windows 10/11 and Visual Studio 2022 with the **Desktop development with C++** workload.
 - Android: Android SDK, Android SDK Platform and Build Tools, and JDK 17.
+- macOS/iOS: a Mac with Xcode installed. A paid Apple Developer account is not needed to compile unsigned bundles, but signing and distribution to devices require Apple signing credentials.
 
 ## Get the source
 
@@ -57,6 +58,30 @@ APK output: `build/app/outputs/flutter-apk/app-release.apk`.
 
 For Google Play distribution, configure a private release keystore and build an Android App Bundle with `flutter build appbundle --release`. Never commit keystores or signing passwords to Git.
 
+## macOS
+
+Build on a Mac with Xcode:
+
+```bash
+flutter pub get
+flutter test
+flutter build macos --release --no-codesign
+```
+
+The app bundle is produced under `build/macos/Build/Products/Release/*.app`. The GitHub Actions artifact is an unsigned ZIP; it is not Developer ID signed or notarized. For public distribution, configure Apple Developer signing and notarization.
+
+## iOS
+
+Build on a Mac with Xcode:
+
+```bash
+flutter pub get
+flutter test
+flutter build ios --release --no-codesign
+```
+
+The output is `build/ios/iphoneos/Runner.app`. The CI package contains this unsigned app bundle in a ZIP. It is **not an installable signed IPA** and cannot be installed on a normal iPhone until it is signed with an Apple Developer Team and a matching provisioning profile. To create a distributable IPA, open `ios/Runner.xcworkspace` in Xcode, configure Signing & Capabilities, select a team, then Archive and Export.
+
 ## Tests, formatting, and analysis
 
 ```bash
@@ -69,13 +94,13 @@ Run the tests and a release build for each target before publishing a version. T
 
 ## GitHub Actions
 
-The workflow at `.github/workflows/build-release.yml` builds Linux x86_64, Windows x86_64, and Android APK packages when a version tag matching `v*` is pushed. Pull requests and manual workflow runs also execute the build jobs.
+The workflow at `.github/workflows/build-release.yml` builds Linux x86_64, Windows x86_64, Android APK, macOS app, and unsigned iOS app bundle when a version tag matching `v*` is pushed. Pull requests and manual workflow runs also execute the build jobs.
 
-A successful tag build publishes a GitHub Release with all three packages. Non-release pull request or manual workflow artifacts are available under **Actions → workflow run → Artifacts**.
+A successful tag build publishes a GitHub Release with all five platform packages. Non-release pull request or manual workflow artifacts are available under **Actions → workflow run → Artifacts**.
 
 For the current project version, create and push a tag such as:
 
 ```bash
-git tag -a "v2.2.19+54" -m "NoteBW 2.2.19+54"
+git tag -a "v2.2.19+55" -m "NoteBW 2.2.19+54"
 git push origin "v2.2.19+54"
 ```
